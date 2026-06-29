@@ -1,0 +1,208 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+body {
+    display: flex;
+    background-color: black;
+    color: white;
+}
+
+.sidebar {
+    display: flex;
+    width: 3em;
+    height: 97vh;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 5px;
+    padding: 5px;
+    border: 2px solid rgba(128, 128, 128, 0.295);
+}
+.sidebar i{
+    font-size: 25px;
+}
+.sidebar img:last-child {
+    border-top: 2px solid gray;
+    padding-top: 10px;
+    width: 30px;
+}
+
+
+.chats {
+    margin: 5px;
+    padding: 5px;
+    display: flex;
+    flex: 1 1 30%;
+    flex-direction: column;
+    border: 2px solid rgba(128, 128, 128, 0.357);
+    height: 97vh;
+}
+
+.chats header {
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+    position: relative;
+}
+
+.chats header ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 5px 10px;
+}
+.chats header ul h1 {
+    margin-right: auto;
+}
+
+.chats header textarea{
+    border-radius: 10px;
+    margin: 0px 10px;
+    background-color: transparent;
+    color: white;
+    resize: none;
+    height: 20px;
+    overflow-y: hidden;
+    padding: 10px;
+}
+.chats header textarea:focus {
+    outline: 2px solid #25D366;
+}
+
+.chat ul{
+    display: grid;
+    grid-template-columns: 1fr 5fr 1fr;
+    grid-template-areas: "Dp Name timestamp"
+                            "Dp Msg Msg";
+    margin: 5px;
+    padding: 3px;
+    border: 2px solid rgba(128, 128, 128, 0.344);
+    border-radius: 10px;
+}
+.chat ul img{
+    grid-area: Dp;
+    width: 45px;
+    aspect-ratio: 1;
+    border: 2px solid rgba(255, 255, 255, 0.317);
+    border-radius: 50%;
+    align-self: center;
+}
+.chat ul h2{
+    grid-area:Name;
+    margin: 0.2em;
+}
+.chat ul p{
+    grid-area: Msg;
+    margin: 0.2em;
+}
+
+.current-chat {
+    margin: 5px;
+    padding: 5px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 70%;
+    border: 2px solid rgba(128, 128, 128, 0.265);
+    height: 97vh;
+}
+.current-chat header {
+    display: grid;
+    grid-template-columns: 50px  2fr 0.25fr 0.25fr;
+    grid-template-areas: "Dp Name Search Menu"
+                            "Dp Lseen Search Menu";
+    margin: 5px;
+    position: relative;
+    top: 0px;
+}
+.current-chat header img {
+    grid-area: Dp;
+    border: 2px solid rgba(128, 128, 128, 0.106);
+    border-radius: 50%;
+    margin-right: 5px;
+    width: 40px;
+}
+.current-chat header h2 {
+    grid-area: Name;
+}
+.current-chat header .search {
+    grid-area: Search;
+    text-align: center;
+    justify-content: center;
+    align-content: center;
+}
+.current-chat header .menu {
+    grid-area: Menu;
+    text-align: center;
+    justify-content: center;
+    align-content: center;
+}
+.current-chat p {
+    grid-area: Lseen;
+}
+.current-chat .messages {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+.current-chat .messages .my-message {
+    align-self: end;
+    background-color: #25D366;
+    max-width: 70%;
+    color: black;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px 10px 0px 10px;
+}
+.current-chat .messages .others-message {
+    align-self: start;
+    background-color: #7d8d83;
+    max-width: 70%;
+    color: black;
+    margin: 5px;
+    padding: 5px;
+    border-radius: 10px 10px 10px 0px;
+}
+
+.current-chat .send-message {
+    width: 98%;
+    bottom: 0px;
+    display: flex;
+    align-self: end;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid rgba(128, 128, 128, 0.432);
+    padding: 5px;
+    border-radius: 2em;
+    background-color: black;
+}
+.current-chat button {
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    width: 30px;
+    margin: 0px 5px;
+    padding: 5px;
+    background-color: transparent;
+    border-style: none;
+    color: white;
+}
+.current-chat .send-message textarea {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    color: white;
+    margin-left: 5px;
+    resize: none;
+}
+.current-chat .send-message textarea:focus {
+    outline: none;
+}
+.current-chat .send-message .send-button {
+    padding: 5px;
+    font-weight: 900;
+    background-color: #25D366;
+    border-radius: 50%;
+    width: 35px;
+}
